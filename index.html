@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fantasy Football Draft Randomizer</title>
+    <!-- Marker-style font so team names look hand-written on the sign -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Full-window canvas for the #1 pick confetti (purely decorative) -->
+<canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+<!-- Sound and full-screen toggles, always available -->
+<div class="toolbar">
+    <button id="sound-button" type="button" aria-pressed="true">🔊 Sound on</button>
+    <button id="fullscreen-button" type="button" hidden>⛶ Full screen</button>
+</div>
+
+<!-- Main content area -->
+<main id="main-content" class="container">
+    <!-- Input Section -->
+    <section id="input-section">
+        <header>
+            <h1>Fantasy Football Draft Randomizer</h1>
+        </header>
+
+        <label for="team-input">Enter Team Name:</label>
+        <input type="text" id="team-input" maxlength="30" autocomplete="off" aria-describedby="team-input-instruction">
+        <p id="team-input-instruction" class="hint">
+            Press Enter to add. Tip: paste a list with one team per line to add them all at once.
+        </p>
+
+        <div class="button-group">
+            <button id="add-button" type="button">Add Team</button>
+            <button id="randomize-button" type="button" hidden>Randomize Order</button>
+        </div>
+
+        <!-- Visible status (duplicates, bulk-add results), also announced to screen readers -->
+        <p id="team-added-alert" class="status" aria-live="polite"></p>
+
+        <ul id="team-list"></ul>
+    </section>
+
+    <!-- Draft Reveal Section, hidden until "Randomize Order" is clicked -->
+    <section id="draft-section" hidden>
+        <div class="reveal-stage">
+            <h2 id="pick-number-text" tabindex="-1"></h2>
+
+            <!-- The team name is overlaid on the blank sign in the photo -->
+            <div class="image-container" id="image-container">
+                <img src="img/mark-tatum.jpg"
+                     alt="NBA Deputy Commissioner Mark Tatum holding a blank sign"
+                     class="draft-image" width="818" height="479">
+                <div class="text-overlay" id="text-overlay">
+                    <p class="team-name" id="team-name-text"></p>
+                </div>
+            </div>
+
+            <button id="next-button" type="button">Reveal</button>
+            <p class="hint">Space, Enter, or → to advance</p>
+        </div>
+
+        <!-- Running list of picks revealed so far -->
+        <aside class="revealed-panel" aria-labelledby="revealed-heading">
+            <h3 id="revealed-heading">Revealed so far</h3>
+            <ul id="revealed-list" class="pick-list"></ul>
+        </aside>
+
+        <!-- Announces each pick to screen readers as it's revealed -->
+        <div id="pick-announcement" class="sr-only" aria-live="assertive"></div>
+    </section>
+
+    <!-- Final Results Section, shown after every pick is revealed -->
+    <section id="final-results-section" hidden>
+        <h2 id="final-heading" tabindex="-1">Final Draft Order</h2>
+        <ul id="final-draft-list" class="pick-list"></ul>
+        <div class="button-group">
+            <button id="copy-button" type="button">Copy Results</button>
+            <button id="reroll-button" type="button" class="secondary">Reroll</button>
+            <button id="restart-button" type="button" class="secondary">Edit Teams</button>
+        </div>
+        <div id="copy-status" class="sr-only" aria-live="polite"></div>
+    </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
